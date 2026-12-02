@@ -18,7 +18,7 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing dependencies...'
+                echo 'Installing Node.js dependencies...'
                 sh 'npm install'
             }
         }
@@ -54,16 +54,30 @@ pipeline {
 
                     docker run -d \
                         --name ${CONTAINER_NAME} \
-                        -p 3000:3000 \
+                        -p 8081:3000 \
                         ${IMAGE_NAME}:latest
+                '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                echo 'Verifying deployed application...'
+                sh '''
+                    sleep 5
+                    curl -f http://localhost:8081/health
                 '''
             }
         }
     }
 
     post {
+
         success {
+            echo '======================================'
             echo 'CI/CD Pipeline completed successfully!'
+            echo 'Application: http://localhost:8081'
+            echo '======================================'
         }
 
         failure {
