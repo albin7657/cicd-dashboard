@@ -1,0 +1,14 @@
+{
+  "name": "cicd-dashboard",
+  "version": "1.0.0",
+  "description": "Simple CI/CD demonstration application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo \"Build completed successfully\"",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
